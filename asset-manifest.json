@@ -1,17 +1,17 @@
 {
   "files": {
     "main.css": "/amelia/static/css/main.303db341.css",
-    "main.js": "/amelia/static/js/main.7b72ab02.js",
+    "main.js": "/amelia/static/js/main.bf840778.js",
     "static/js/417.a0685e49.chunk.js": "/amelia/static/js/417.a0685e49.chunk.js",
     "static/js/895.0f3b9f42.chunk.js": "/amelia/static/js/895.0f3b9f42.chunk.js",
     "index.html": "/amelia/index.html",
     "main.303db341.css.map": "/amelia/static/css/main.303db341.css.map",
-    "main.7b72ab02.js.map": "/amelia/static/js/main.7b72ab02.js.map",
+    "main.bf840778.js.map": "/amelia/static/js/main.bf840778.js.map",
     "417.a0685e49.chunk.js.map": "/amelia/static/js/417.a0685e49.chunk.js.map",
     "895.0f3b9f42.chunk.js.map": "/amelia/static/js/895.0f3b9f42.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.303db341.css",
-    "static/js/main.7b72ab02.js"
+    "static/js/main.bf840778.js"
   ]
 }
