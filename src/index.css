@@ -21,6 +21,7 @@ html {
   -webkit-tap-highlight-color: transparent;
   cursor: -webkit-grab;
   cursor: -moz-grab;
+  touch-action: none;
 }
 
 .globe:active {

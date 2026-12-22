@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import ReactGlobe, { GlobeMethods } from "react-globe.gl";
 import { Country } from "../lib/country";
 import { answerCountry } from "../util/answer";
@@ -30,14 +30,32 @@ export default function Globe({ guesses, globeRef, practiceMode }: Props) {
     clipPath: `circle(${size / 2}px at ${size / 2}px ${size / 2}px)`,
   };
 
+  const userMoved = useRef(false);
+  const dragged = useRef(false);
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
+
+  function stopCameraTween() {
+    const globe = globeRef.current;
+    if (!globe) return;
+    const controls: any = globe.controls();
+    controls.autoRotate = false;
+    const pov = globe.pointOfView();
+    globe.pointOfView(pov, 0);
+  }
+
   // On first render
   useEffect(() => {
-    const controls: any = globeRef.current.controls();
+    const globe = globeRef.current;
+    if (!globe) return;
+    const controls: any = globe.controls();
     controls.autoRotate = true;
     controls.autoRotateSpeed = 1;
-    setTimeout(() => {
-      globeRef.current.pointOfView({ lat: 0, lng: 0, altitude: 1.5 });
+    const timeout = setTimeout(() => {
+      if (!userMoved.current) {
+        globe.pointOfView({ lat: 0, lng: 0, altitude: 1.5 });
+      }
     }, 400);
+    return () => clearTimeout(timeout);
   }, [globeRef]);
 
   // After each guess
@@ -62,17 +80,30 @@ export default function Globe({ guesses, globeRef, practiceMode }: Props) {
     }
   }, [guesses, globeRef]);
 
-  // Stop rotate on drag
   const containerRef = useRef<HTMLDivElement>(null!);
-  useEffect(() => {
-    const controls: any = globeRef.current.controls();
-    containerRef.current.addEventListener("mouseup", () => {
-      controls.autoRotate = false;
-    });
-    containerRef.current.addEventListener("touchend", () => {
-      controls.autoRotate = false;
-    });
-  }, [globeRef]);
+
+  function handlePointerDown(e: React.PointerEvent<HTMLDivElement>) {
+    userMoved.current = true;
+    dragged.current = false;
+    pointerStart.current = { x: e.clientX, y: e.clientY };
+    stopCameraTween();
+  }
+
+  function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (!pointerStart.current) return;
+    const dx = e.clientX - pointerStart.current.x;
+    const dy = e.clientY - pointerStart.current.y;
+    if (dx * dx + dy * dy > 64) dragged.current = true;
+  }
+
+  function handlePointerUp() {
+    pointerStart.current = null;
+  }
+
+  function handleLookAt(coords: { lat: number; lng: number }) {
+    if (dragged.current || !coords || coords.lat == null) return;
+    turnGlobe(coords, globeRef);
+  }
 
   // Polygon colour
   function polygonColour(country: Country) {
@@ -154,6 +185,10 @@ export default function Globe({ guesses, globeRef, practiceMode }: Props) {
         ref={containerRef}
         className="globe mx-auto cursor-grab text-center select-none"
         style={extraStyle}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
       >
         <ReactGlobe
           className="select-none decoration-transparent cursor-grab "
@@ -171,8 +206,8 @@ export default function Globe({ guesses, globeRef, practiceMode }: Props) {
           // @ts-ignore
           polygonAltitude={getAltitude}
           polygonSideColor="blue"
-          onGlobeClick={(d) => turnGlobe(d, globeRef)}
-          onPolygonClick={(p, e, c) => turnGlobe(c, globeRef)}
+          onGlobeClick={handleLookAt}
+          onPolygonClick={(p, e, c) => handleLookAt(c)}
           polygonStrokeColor="#00000000"
           atmosphereColor={nightMode ? "rgba(63, 201, 255)" : "lightskyblue"}
           onZoom={globeOnZoom}
