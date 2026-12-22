@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Game from "./pages/Game";
 import Header from "./components/Header";
 import Help from "./pages/Help";
@@ -10,12 +10,12 @@ import { ThemeContext } from "./context/ThemeContext";
 import Fade from "./transitions/Fade";
 import Wordle from "./wordle/App";
 import BodyStyle from "./components/BodyStyle";
+import { globleGameUrl } from "./util/boot";
 
 function App() {
   const [reSpin, setReSpin] = useState(false);
   const [showStats, setShowStats] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
 
   const themeContext = useContext(ThemeContext);
 
@@ -51,8 +51,7 @@ function App() {
     return (
       <Wordle
         onContinue={() => {
-          setShowStats(false);
-          navigate("/game");
+          window.location.assign(globleGameUrl());
         }}
       />
     );

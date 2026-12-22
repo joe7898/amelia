@@ -23,12 +23,21 @@ export default function Globe({ guesses, globeRef, practiceMode }: Props) {
   // Theme
   const { nightMode, prideMode, highContrast } = useContext(ThemeContext).theme;
 
+  const [globeMounted, setGlobeMounted] = useState(false);
+
   // Globe size settings
   const size = isMobile ? 320 : 600; // px on one side
   const extraStyle = {
     width: `${size}px`,
-    clipPath: `circle(${size / 2}px at ${size / 2}px ${size / 2}px)`,
+    height: `${size}px`,
+    overflow: "hidden",
+    borderRadius: "50%",
   };
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setGlobeMounted(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   const userMoved = useRef(false);
   const dragged = useRef(false);
@@ -37,26 +46,49 @@ export default function Globe({ guesses, globeRef, practiceMode }: Props) {
   function stopCameraTween() {
     const globe = globeRef.current;
     if (!globe) return;
-    const controls: any = globe.controls();
-    controls.autoRotate = false;
-    const pov = globe.pointOfView();
-    globe.pointOfView(pov, 0);
+    try {
+      const controls: any = globe.controls();
+      controls.autoRotate = false;
+      const pov = globe.pointOfView();
+      globe.pointOfView(pov, 0);
+    } catch {
+      // Globe WebGL is still starting up
+    }
   }
 
-  // On first render
+  // On first render — wait until react-globe.gl has attached the WebGL instance
   useEffect(() => {
-    const globe = globeRef.current;
-    if (!globe) return;
-    const controls: any = globe.controls();
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 1;
-    const timeout = setTimeout(() => {
-      if (!userMoved.current) {
-        globe.pointOfView({ lat: 0, lng: 0, altitude: 1.5 });
+    if (!globeMounted) return;
+    let cancelled = false;
+    let attempts = 0;
+    let timeout: number | undefined;
+
+    const setup = () => {
+      if (cancelled) return;
+      const globe = globeRef.current;
+      try {
+        if (!globe || typeof globe.controls !== "function") {
+          throw new Error("globe not ready");
+        }
+        const controls: any = globe.controls();
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 1;
+        timeout = window.setTimeout(() => {
+          if (!cancelled && !userMoved.current) {
+            globe.pointOfView({ lat: 0, lng: 0, altitude: 1.5 });
+          }
+        }, 400);
+      } catch {
+        if (attempts++ < 60) window.requestAnimationFrame(setup);
       }
-    }, 400);
-    return () => clearTimeout(timeout);
-  }, [globeRef]);
+    };
+
+    setup();
+    return () => {
+      cancelled = true;
+      if (timeout) window.clearTimeout(timeout);
+    };
+  }, [globeMounted, globeRef]);
 
   // After each guess
   useEffect(() => {
@@ -72,11 +104,15 @@ export default function Globe({ guesses, globeRef, practiceMode }: Props) {
 
     // Turn globe to new spot
     const newGuess = [...guesses].pop();
-    if (newGuess) {
-      const controls: any = globeRef.current.controls();
-      controls.autoRotate = false;
-      const newSpot = findCentre(newGuess);
-      turnGlobe(newSpot, globeRef, "zoom");
+    if (newGuess && globeRef.current) {
+      try {
+        const controls: any = globeRef.current.controls();
+        controls.autoRotate = false;
+        const newSpot = findCentre(newGuess);
+        turnGlobe(newSpot, globeRef, "zoom");
+      } catch {
+        // Globe WebGL is still starting up
+      }
     }
   }, [guesses, globeRef]);
 
@@ -190,28 +226,30 @@ export default function Globe({ guesses, globeRef, practiceMode }: Props) {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
-        <ReactGlobe
-          className="select-none decoration-transparent cursor-grab "
-          style={{ "-webkit-tap-highlight-color": "transparent" }}
-          ref={globeRef}
-          globeImageUrl={globeImg(nightMode)}
-          width={size}
-          height={size}
-          backgroundColor="#00000000"
-          polygonsData={places}
-          // @ts-ignore
-          polygonCapColor={polygonColour}
-          // @ts-ignore
-          polygonLabel={getLabel}
-          // @ts-ignore
-          polygonAltitude={getAltitude}
-          polygonSideColor="blue"
-          onGlobeClick={handleLookAt}
-          onPolygonClick={(p, e, c) => handleLookAt(c)}
-          polygonStrokeColor="#00000000"
-          atmosphereColor={nightMode ? "rgba(63, 201, 255)" : "lightskyblue"}
-          onZoom={globeOnZoom}
-        />
+        {globeMounted && (
+          <ReactGlobe
+            className="select-none decoration-transparent cursor-grab "
+            style={{ "-webkit-tap-highlight-color": "transparent" }}
+            ref={globeRef}
+            globeImageUrl={globeImg(nightMode)}
+            width={size}
+            height={size}
+            backgroundColor="#00000000"
+            polygonsData={places}
+            // @ts-ignore
+            polygonCapColor={polygonColour}
+            // @ts-ignore
+            polygonLabel={getLabel}
+            // @ts-ignore
+            polygonAltitude={getAltitude}
+            polygonSideColor="blue"
+            onGlobeClick={handleLookAt}
+            onPolygonClick={(p, e, c) => handleLookAt(c)}
+            polygonStrokeColor="#00000000"
+            atmosphereColor={nightMode ? "rgba(63, 201, 255)" : "lightskyblue"}
+            onZoom={globeOnZoom}
+          />
+        )}
       </div>
       {isMobile && (
         <div className="w-full flex justify-between text-md ">

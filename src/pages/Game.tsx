@@ -10,6 +10,11 @@ import { FormattedMessage } from "react-intl";
 import { isMobile } from "react-device-detect";
 import Guesser from "../components/Guesser";
 import List from "../components/List";
+import {
+  clearGlobleReloadFlag,
+  globleLooksReady,
+  reloadGlobleOnce,
+} from "../util/boot";
 
 const Globe = lazy(() => import("../components/Globe"));
 const countryData: Country[] = require("../data/country_data.json").features;
@@ -119,7 +124,26 @@ export default function Game({ reSpin, setShowStats }: Props) {
     }
   }, [win, setShowStats]);
 
-  // Practice mode
+  useEffect(() => {
+    const onLost = (event: Event) => {
+      event.preventDefault();
+      reloadGlobleOnce();
+    };
+    window.addEventListener("webglcontextlost", onLost, true);
+    return () => window.removeEventListener("webglcontextlost", onLost, true);
+  }, []);
+
+  useEffect(() => {
+    if (reSpin) return;
+    const timeout = window.setTimeout(() => {
+      if (globleLooksReady()) {
+        clearGlobleReloadFlag();
+        return;
+      }
+      reloadGlobleOnce();
+    }, 2000);
+    return () => window.clearTimeout(timeout);
+  }, [reSpin]);
 
   const globeSize = isMobile ? 320 : 600;
 
