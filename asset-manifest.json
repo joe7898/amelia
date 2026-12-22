@@ -1,17 +1,17 @@
 {
   "files": {
     "main.css": "/amelia/static/css/main.b3401906.css",
-    "main.js": "/amelia/static/js/main.8a32dd1a.js",
-    "static/js/417.2255d145.chunk.js": "/amelia/static/js/417.2255d145.chunk.js",
-    "static/js/395.877fd116.chunk.js": "/amelia/static/js/395.877fd116.chunk.js",
+    "main.js": "/amelia/static/js/main.d812a563.js",
+    "static/js/417.a0685e49.chunk.js": "/amelia/static/js/417.a0685e49.chunk.js",
+    "static/js/895.0f3b9f42.chunk.js": "/amelia/static/js/895.0f3b9f42.chunk.js",
     "index.html": "/amelia/index.html",
     "main.b3401906.css.map": "/amelia/static/css/main.b3401906.css.map",
-    "main.8a32dd1a.js.map": "/amelia/static/js/main.8a32dd1a.js.map",
-    "417.2255d145.chunk.js.map": "/amelia/static/js/417.2255d145.chunk.js.map",
-    "395.877fd116.chunk.js.map": "/amelia/static/js/395.877fd116.chunk.js.map"
+    "main.d812a563.js.map": "/amelia/static/js/main.d812a563.js.map",
+    "417.a0685e49.chunk.js.map": "/amelia/static/js/417.a0685e49.chunk.js.map",
+    "895.0f3b9f42.chunk.js.map": "/amelia/static/js/895.0f3b9f42.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.b3401906.css",
-    "static/js/main.8a32dd1a.js"
+    "static/js/main.d812a563.js"
   ]
 }
