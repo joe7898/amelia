@@ -119,7 +119,7 @@ export default function Game({ reSpin, setShowStats }: Props) {
 
   useEffect(() => {
     if (win) {
-      const timeout = setTimeout(() => setShowStats(true), 500);
+      const timeout = setTimeout(() => setShowStats(true), 1250);
       return () => clearTimeout(timeout);
     }
   }, [win, setShowStats]);
