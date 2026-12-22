@@ -6,7 +6,7 @@ type Props = {
 
 export const MiniGrid = ({ guesses }: Props) => {
   return (
-    <div className="pb-6">
+    <div className="flex flex-col items-center">
       {guesses.map((guess, i) => (
         <MiniCompletedRow key={i} guess={guess} />
       ))}
