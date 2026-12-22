@@ -1,0 +1,351 @@
+.wordle-app {
+  --wd-green: #538d4e;
+  --wd-yellow: #b59f3b;
+  --wd-absent: #3a3a3c;
+  --wd-tone-1: #d7dadc;
+  --wd-tone-3: #565758;
+  --wd-tone-4: #3a3a3c;
+  --wd-bg: #121213;
+  --wd-tile: 62px;
+  --wd-gap: 5px;
+  --wd-key-bg: #818384;
+
+  font-family: "Clear Sans", "Helvetica Neue", Arial, sans-serif;
+  background: var(--wd-bg);
+  color: var(--wd-tone-1);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+}
+
+@media (max-width: 420px) {
+  .wordle-app {
+    --wd-tile: 52px;
+  }
+}
+
+.wd-header {
+  width: 100%;
+  max-width: 500px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--wd-tone-4);
+  box-sizing: border-box;
+}
+
+.wd-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0;
+  line-height: 1;
+}
+
+.wd-header-btn {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  color: var(--wd-tone-1);
+}
+
+.wd-board {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wd-gap);
+  margin: 24px 0 16px;
+  padding: 10px;
+}
+
+.wd-row {
+  display: grid;
+  grid-template-columns: repeat(5, var(--wd-tile));
+  grid-template-rows: var(--wd-tile);
+  gap: var(--wd-gap);
+  perspective: 1000px;
+}
+
+.wd-row--shake {
+  animation: wd-shake 600ms ease-in-out;
+}
+
+.wd-tile {
+  width: var(--wd-tile);
+  height: var(--wd-tile);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 700;
+  text-transform: uppercase;
+  box-sizing: border-box;
+  background: var(--wd-bg);
+  color: var(--wd-tone-1);
+  border: 2px solid var(--wd-tone-4);
+}
+
+.wd-tile--tbd {
+  border-color: var(--wd-tone-3);
+}
+
+.wd-tile--pop {
+  animation: wd-pop 100ms ease-in;
+}
+
+.wd-tile--absent,
+.wd-tile--present,
+.wd-tile--correct {
+  color: #fff;
+  border-color: transparent;
+}
+
+.wd-tile--absent {
+  background: var(--wd-absent);
+  border-color: var(--wd-absent);
+}
+
+.wd-tile--present {
+  background: var(--wd-yellow);
+  border-color: var(--wd-yellow);
+}
+
+.wd-tile--correct {
+  background: var(--wd-green);
+  border-color: var(--wd-green);
+}
+
+.wd-tile--reveal {
+  animation-duration: 500ms;
+  animation-timing-function: ease-in;
+  animation-fill-mode: both;
+}
+
+.wd-tile--reveal.wd-tile--absent {
+  animation-name: wd-flip-absent;
+}
+
+.wd-tile--reveal.wd-tile--present {
+  animation-name: wd-flip-present;
+}
+
+.wd-tile--reveal.wd-tile--correct {
+  animation-name: wd-flip-correct;
+}
+
+.wd-tile--win {
+  animation: wd-bounce 1000ms ease;
+}
+
+.wd-keyboard {
+  width: 100%;
+  max-width: 500px;
+  padding: 0 8px 12px;
+  box-sizing: border-box;
+}
+
+.wd-keyboard-row {
+  display: flex;
+  justify-content: center;
+  touch-action: manipulation;
+  margin: 0 auto 8px;
+  gap: 6px;
+  width: 100%;
+}
+
+.wd-key {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  border: 0;
+  padding: 0;
+  height: 58px;
+  border-radius: 4px;
+  cursor: pointer;
+  background: var(--wd-key-bg);
+  color: var(--wd-tone-1);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.wd-key--wide {
+  flex: 1.5;
+  font-size: 12px;
+}
+
+.wd-key--absent {
+  background: var(--wd-absent);
+  color: #fff;
+}
+
+.wd-key--present {
+  background: var(--wd-yellow);
+  color: #fff;
+}
+
+.wd-key--correct {
+  background: var(--wd-green);
+  color: #fff;
+}
+
+.wd-toast {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  background: var(--wd-tone-1);
+  color: var(--wd-bg);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@keyframes wd-pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes wd-flip-absent {
+  0% {
+    transform: rotateX(0);
+    background: var(--wd-bg);
+    border-color: var(--wd-tone-3);
+    color: var(--wd-tone-1);
+  }
+  50% {
+    transform: rotateX(-90deg);
+    background: var(--wd-bg);
+    border-color: var(--wd-tone-3);
+    color: var(--wd-tone-1);
+  }
+  50.1% {
+    transform: rotateX(-90deg);
+    background: var(--wd-absent);
+    border-color: var(--wd-absent);
+    color: #fff;
+  }
+  100% {
+    transform: rotateX(0);
+    background: var(--wd-absent);
+    border-color: var(--wd-absent);
+    color: #fff;
+  }
+}
+
+@keyframes wd-flip-present {
+  0% {
+    transform: rotateX(0);
+    background: var(--wd-bg);
+    border-color: var(--wd-tone-3);
+    color: var(--wd-tone-1);
+  }
+  50% {
+    transform: rotateX(-90deg);
+    background: var(--wd-bg);
+    border-color: var(--wd-tone-3);
+    color: var(--wd-tone-1);
+  }
+  50.1% {
+    transform: rotateX(-90deg);
+    background: var(--wd-yellow);
+    border-color: var(--wd-yellow);
+    color: #fff;
+  }
+  100% {
+    transform: rotateX(0);
+    background: var(--wd-yellow);
+    border-color: var(--wd-yellow);
+    color: #fff;
+  }
+}
+
+@keyframes wd-flip-correct {
+  0% {
+    transform: rotateX(0);
+    background: var(--wd-bg);
+    border-color: var(--wd-tone-3);
+    color: var(--wd-tone-1);
+  }
+  50% {
+    transform: rotateX(-90deg);
+    background: var(--wd-bg);
+    border-color: var(--wd-tone-3);
+    color: var(--wd-tone-1);
+  }
+  50.1% {
+    transform: rotateX(-90deg);
+    background: var(--wd-green);
+    border-color: var(--wd-green);
+    color: #fff;
+  }
+  100% {
+    transform: rotateX(0);
+    background: var(--wd-green);
+    border-color: var(--wd-green);
+    color: #fff;
+  }
+}
+
+@keyframes wd-shake {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-4px);
+  }
+  40%,
+  60% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes wd-bounce {
+  0%,
+  20% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-30px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+  60% {
+    transform: translateY(-15px);
+  }
+  80% {
+    transform: translateY(2px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
