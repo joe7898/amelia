@@ -50,9 +50,9 @@ export function turnGlobe(
 
 export const globeImg = (nightMode: boolean) => {
   const time = nightMode ? "night" : "day";
+  const base = process.env.PUBLIC_URL || "";
   if (isSafari && browserVersion < "14") {
-    return `images/safari-14-earth-${time}.jpg`;
-  } else {
-    return `images/earth-${time}.webp`;
+    return `${base}/images/safari-14-earth-${time}.jpg`;
   }
+  return `${base}/images/earth-${time}.webp`;
 };

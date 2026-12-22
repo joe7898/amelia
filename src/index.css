@@ -5,13 +5,17 @@
 @import url("https://fonts.googleapis.com/css?family=Montserrat&display=swap");
 @import url("https://fonts.googleapis.com/css?family=Amaranth&display=swap");
 
-html {
+html,
+body,
+#root {
   height: 100%;
+  width: 100%;
+  margin: 0;
+  background: #121213;
 }
 
-body {
-  margin: 0;
-  height: 100%;
+html {
+  height: -webkit-fill-available;
 }
 
 .globe {

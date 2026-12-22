@@ -105,14 +105,16 @@ function App({ onContinue }: Props) {
       <header className="wd-header">
         <h1>Wordle</h1>
       </header>
-      <Alert message={toast} isOpen={Boolean(toast)} />
-      <Grid
-        guesses={guesses}
-        currentGuess={currentGuess}
-        isRevealing={isRevealing}
-        isInvalid={isInvalid}
-        isWinning={isGameWon}
-      />
+      <div className="wd-board-wrap">
+        <Alert message={toast} isOpen={Boolean(toast)} />
+        <Grid
+          guesses={guesses}
+          currentGuess={currentGuess}
+          isRevealing={isRevealing}
+          isInvalid={isInvalid}
+          isWinning={isGameWon}
+        />
+      </div>
       <Keyboard
         onChar={onChar}
         onDelete={onDelete}

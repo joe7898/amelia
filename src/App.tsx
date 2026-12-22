@@ -34,6 +34,16 @@ function App() {
     if (isWordle) setShowStats(false);
   }, [isWordle]);
 
+  useEffect(() => {
+    import("./components/Globe");
+    import("react-globe.gl");
+    const prefix = process.env.PUBLIC_URL || "";
+    ["earth-day.webp", "earth-night.webp"].forEach((file) => {
+      const img = new Image();
+      img.src = `${prefix}/images/${file}`;
+    });
+  }, []);
+
   if (isWordle) {
     return (
       <Wordle

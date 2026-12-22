@@ -7,10 +7,11 @@ import { dateDiffInDays, today } from "../util/dates";
 import { getColourEmoji } from "../util/colour";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { FormattedMessage } from "react-intl";
+import { isMobile } from "react-device-detect";
+import Guesser from "../components/Guesser";
+import List from "../components/List";
 
 const Globe = lazy(() => import("../components/Globe"));
-const Guesser = lazy(() => import("../components/Guesser"));
-const List = lazy(() => import("../components/List"));
 const countryData: Country[] = require("../data/country_data.json").features;
 
 type Props = {
@@ -120,15 +121,10 @@ export default function Game({ reSpin, setShowStats }: Props) {
 
   // Practice mode
 
-  // Fallback while loading
-  const renderLoader = () => (
-    <p className="dark:text-gray-200">
-      <FormattedMessage id="Loading" />
-    </p>
-  );
+  const globeSize = isMobile ? 320 : 600;
 
   return (
-    <Suspense fallback={renderLoader()}>
+    <>
       <Guesser
         guesses={guesses}
         setGuesses={setGuesses}
@@ -138,11 +134,20 @@ export default function Game({ reSpin, setShowStats }: Props) {
       />
       {!reSpin && (
         <div className="pb-4 mb-5">
-          <Globe
-            guesses={guesses}
-            globeRef={globeRef}
-            practiceMode={practiceMode}
-          />
+          <Suspense
+            fallback={
+              <div
+                className="mx-auto rounded-full bg-sky-200/40 dark:bg-slate-800/40"
+                style={{ width: globeSize, height: globeSize }}
+              />
+            }
+          >
+            <Globe
+              guesses={guesses}
+              globeRef={globeRef}
+              practiceMode={practiceMode}
+            />
+          </Suspense>
           <List
             guesses={guesses}
             win={win}
@@ -177,6 +182,6 @@ export default function Game({ reSpin, setShowStats }: Props) {
           )}
         </div>
       )}
-    </Suspense>
+    </>
   );
 }
