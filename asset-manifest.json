@@ -1,17 +1,17 @@
 {
   "files": {
-    "main.css": "/amelia/static/css/main.a9bbf4b3.css",
-    "main.js": "/amelia/static/js/main.58ea4a94.js",
+    "main.css": "/amelia/static/css/main.4fe6312f.css",
+    "main.js": "/amelia/static/js/main.97c38e2c.js",
     "static/js/417.4984becd.chunk.js": "/amelia/static/js/417.4984becd.chunk.js",
     "static/js/395.877fd116.chunk.js": "/amelia/static/js/395.877fd116.chunk.js",
     "index.html": "/amelia/index.html",
-    "main.a9bbf4b3.css.map": "/amelia/static/css/main.a9bbf4b3.css.map",
-    "main.58ea4a94.js.map": "/amelia/static/js/main.58ea4a94.js.map",
+    "main.4fe6312f.css.map": "/amelia/static/css/main.4fe6312f.css.map",
+    "main.97c38e2c.js.map": "/amelia/static/js/main.97c38e2c.js.map",
     "417.4984becd.chunk.js.map": "/amelia/static/js/417.4984becd.chunk.js.map",
     "395.877fd116.chunk.js.map": "/amelia/static/js/395.877fd116.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.a9bbf4b3.css",
-    "static/js/main.58ea4a94.js"
+    "static/css/main.4fe6312f.css",
+    "static/js/main.97c38e2c.js"
   ]
 }
