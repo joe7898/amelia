@@ -28,6 +28,9 @@ function App() {
 
   useEffect(() => {
     document.title = isWordle ? "Wordle" : "Globle";
+    const theme = document.querySelector('meta[name="theme-color"]');
+    if (theme) theme.setAttribute("content", isWordle ? "#121213" : "#7ec8e3");
+    document.body.style.background = isWordle ? "#121213" : "#ffffff";
   }, [isWordle]);
 
   useEffect(() => {

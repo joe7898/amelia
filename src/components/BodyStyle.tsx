@@ -32,6 +32,9 @@ export default function BodyStyle() {
 
   return (
     <div className="fixed top-0 bottom-0 left-0 right-0 pointer-events-none">
+      {!nightMode && (
+        <div className="absolute top-0 bottom-0 left-0 right-0 block z-0 h-full bg-white" />
+      )}
       <div
         style={nightMode ? nightSky : daySky}
         className="absolute top-0 bottom-0 left-0 right-0 block z-0 h-full"
