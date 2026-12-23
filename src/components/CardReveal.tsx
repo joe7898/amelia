@@ -15,7 +15,7 @@ export default function CardReveal({ setShowStats }: Props) {
       <p className="text-lg text-gray-800 dark:text-gray-200 pt-1">
         You probably know what the present is by now,
         <br />
-        but check inside the card!
+        but check inside the envelope!
       </p>
       <button
         type="button"
